@@ -5,7 +5,7 @@ import { ShoppingBag, Eye } from "lucide-react";
 import { applyBookDiscount, hasBookPrice } from "../../utils/pricing";
 import "./BookCard.css";
 
-export const BookCard = ({ book, onQuickView }) => {
+export const BookCard = ({ book, onQuickView, showDetailsLink = true }) => {
   const { addToCart } = useCart();
   const discountedBook = applyBookDiscount(book);
   const canPurchase = hasBookPrice(discountedBook);
@@ -122,12 +122,14 @@ export const BookCard = ({ book, onQuickView }) => {
                 </span>
               )}
             </div>
-            <Link
-              to={`/books/${book.id}`}
-              className="view-details-link font-arabic"
-            >
-              التفاصيل ←
-            </Link>
+            {showDetailsLink && (
+              <Link
+                to={`/books/${book.id}`}
+                className="view-details-link font-arabic"
+              >
+                التفاصيل ←
+              </Link>
+            )}
           </div>
         </div>
       </div>

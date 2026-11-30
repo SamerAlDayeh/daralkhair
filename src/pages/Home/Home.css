@@ -18,6 +18,7 @@
   height: min(calc(100svh - 76px), 56.25vw);
   overflow: hidden;
   isolation: isolate;
+  background: var(--bg-primary, #080d14);
 }
 
 .slider-wrapper {
@@ -55,7 +56,7 @@
 .slider-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -108,53 +109,12 @@
   position: relative;
 }
 
-.marquee-slider-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding-top: 0.75rem;
-  pointer-events: none;
-}
-
-.marquee-slider-arrow {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid var(--gold-border, rgba(197, 160, 89, 0.5));
-  border-radius: 50%;
-  background: var(--bg-card, rgba(18, 28, 39, 0.9));
-  color: var(--gold-light, #e6ca65);
-  cursor: pointer;
-  pointer-events: auto;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.marquee-slider-arrow:hover,
-.marquee-slider-arrow:focus-visible {
-  border-color: var(--gold-light, #e6ca65);
-  background: var(--gold-light, #e6ca65);
-  color: var(--bg-primary, #080d14);
-}
-
-.marquee-slider-arrow:focus-visible {
-  outline: 2px solid var(--gold-light, #e6ca65);
-  outline-offset: 3px;
-}
-
 .marquee-container {
   width: 100%;
-  overflow-x: auto;
+  overflow-x: hidden;
   overflow-y: hidden;
   position: relative;
   padding: 2rem 0;
-  cursor: grab;
-  touch-action: pan-x;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   mask-image: linear-gradient(
     to right,
@@ -177,11 +137,6 @@
   display: none;
 }
 
-.marquee-container.dragging {
-  cursor: grabbing;
-  user-select: none;
-}
-
 .marquee-container img {
   user-select: none;
   -webkit-user-drag: none;
@@ -192,6 +147,12 @@
   gap: 0;
   width: max-content;
   padding-inline: clamp(3rem, 8vw, 8rem);
+}
+
+.marquee-set {
+  display: flex;
+  flex-shrink: 0;
+  width: max-content;
 }
 
 .marquee-card-wrapper {
@@ -318,6 +279,18 @@
   font-size: 1rem;
   color: var(--text-muted, #718096);
   text-decoration: line-through;
+}
+
+@media (max-width: 600px) {
+  .home-offers-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .home-offer-price-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
 }
 
 /* ==========================================================================
@@ -583,11 +556,6 @@
 @media (max-width: 768px) {
   .slider-controls {
     bottom: 0.85rem;
-  }
-
-  .marquee-slider-arrow {
-    width: 38px;
-    height: 38px;
   }
 
   .marquee-card-wrapper {

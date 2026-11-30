@@ -199,6 +199,16 @@
     font-size: 2rem;
   }
 
+  .offers-page-bundles-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .offers-page-price-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
   .offers-page-books-grid {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 1.25rem;

@@ -280,3 +280,46 @@
 .gold-text {
   color: var(--gold-light, #e6ca65);
 }
+
+@media (max-width: 600px) {
+  .navbar-header {
+    padding: 0.55rem 0;
+  }
+
+  .navbar-header.scrolled {
+    padding: 0.45rem 0;
+  }
+
+  .navbar-logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .navbar-founded {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 0.5rem;
+  }
+
+  .cart-icon-btn,
+  .mobile-hamburger,
+  .theme-toggle-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .mobile-drawer {
+    width: min(300px, 88vw);
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem;
+  }
+
+  .mobile-drawer-logo {
+    width: 64px;
+    height: 64px;
+  }
+}

@@ -70,8 +70,6 @@ export const Cart = () => {
 
     text += `----------------------------------------\n`;
     text += `• *الإجمالي الكلي: $${grandTotal.toFixed(2)}*\n`;
-    text += `\nتم إرسال الطلب عبر موقع دار الخير الرسمي`;
-
     return encodeURIComponent(text);
   };
 

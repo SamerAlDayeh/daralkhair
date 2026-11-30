@@ -11,9 +11,7 @@ export const hasBookPrice = (book) => {
 export const applyBookDiscount = (book) => {
   const originalPriceValue = book.originalPrice ?? book.price;
   const requestedDiscount = Number(book.discountPercent);
-  const discountPercent = Number.isFinite(requestedDiscount)
-    ? Math.max(50, Math.min(requestedDiscount, 100))
-    : 50;
+  const discountPercent = requestedDiscount === 50 ? 50 : 45;
 
   if (!hasBookPrice(book)) {
     return { ...book, isOffer: true, discountPercent };

@@ -5,7 +5,13 @@ import booksData from "../../data/Books.json";
 import { BookCard } from "../../components/BookCard/BookCard";
 import { QuickViewModal } from "../../components/QuickViewModal/QuickViewModal";
 import { IslamicPattern } from "../../components/IslamicPattern/IslamicPattern";
-import { Search, SlidersHorizontal, RefreshCw, BookOpen } from "lucide-react";
+import {
+  ArrowUp,
+  Search,
+  SlidersHorizontal,
+  RefreshCw,
+  BookOpen,
+} from "lucide-react";
 import { motion } from "framer-motion"; // تم تعديل المسار ليكون framer-motion القياسي (تأكد من الحزمة لديك)
 import { applyBookDiscount, hasBookPrice } from "../../utils/pricing";
 import "./Books.css";
@@ -25,6 +31,17 @@ export const Books = () => {
   const [priceRange, setPriceRange] = useState(300);
   const [sortBy, setSortBy] = useState("featured");
   const [quickViewBook, setQuickViewBook] = useState(null);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 400);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // تحديث التصنيف إذا تغير الرابط
   useEffect(() => {
@@ -266,6 +283,18 @@ export const Books = () => {
           </div>
         </div>
       </section>
+
+      {showBackToTop && (
+        <button
+          type="button"
+          className="books-back-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="العودة إلى أعلى صفحة الكتب"
+          title="العودة إلى أعلى الصفحة"
+        >
+          <ArrowUp size={22} aria-hidden="true" />
+        </button>
+      )}
 
       {/* نافذة العرض السريع */}
       <QuickViewModal

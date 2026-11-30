@@ -102,13 +102,8 @@
 }
 
 @media (max-width: 768px) {
-  .social-icon-btn {
-    width: 40px;
-    height: 40px;
-  }
-
-  .social-icon {
-    flex-basis: 39px;
+  .floating-social-sidebar {
+    display: none;
   }
 }
 

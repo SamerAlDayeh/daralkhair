@@ -399,6 +399,43 @@
   padding: 0;
 }
 
+@media (max-width: 600px) {
+  .details-title {
+    font-size: 1.8rem;
+  }
+
+  .details-price-card {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .price-box .price {
+    font-size: 1.9rem;
+  }
+
+  .book-description-section {
+    padding: 1.25rem;
+  }
+
+  .toc-box {
+    padding: 1rem;
+  }
+
+  .toc-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spec-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .spec-val {
+    overflow-wrap: anywhere;
+  }
+}
+
 .toc-item {
   display: flex;
   align-items: center;

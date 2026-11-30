@@ -59,89 +59,17 @@ export const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const agenciesCarouselRef = useRef(null);
   const marqueeContainerRef = useRef(null);
-  const marqueeDragRef = useRef(null);
-  const suppressMarqueeClickRef = useRef(false);
+  const marqueePausedRef = useRef(false);
 
   const booksList = Array.isArray(BOOKS_DATA) ? BOOKS_DATA : [];
   const marqueeBooks = booksList;
   const offersList = Array.isArray(SPECIAL_OFFERS) ? SPECIAL_OFFERS : [];
-
-  const handleMarqueePointerDown = (event) => {
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-
-    marqueeDragRef.current = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startScrollLeft: event.currentTarget.scrollLeft,
-      isDragging: false,
-    };
-  };
-
-  const handleMarqueePointerMove = (event) => {
-    const drag = marqueeDragRef.current;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-
-    const distance = event.clientX - drag.startX;
-    if (!drag.isDragging && Math.abs(distance) > 5) {
-      drag.isDragging = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
-      event.currentTarget.classList.add("dragging");
-    }
-
-    if (drag.isDragging) {
-      event.currentTarget.scrollLeft = drag.startScrollLeft - distance;
-      event.preventDefault();
-    }
-  };
-
-  const finishMarqueePointer = (event) => {
-    const drag = marqueeDragRef.current;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-
-    if (drag.isDragging) {
-      suppressMarqueeClickRef.current = true;
-      window.setTimeout(() => {
-        suppressMarqueeClickRef.current = false;
-      }, 300);
-    }
-
-    marqueeDragRef.current = null;
-    event.currentTarget.classList.remove("dragging");
-  };
-
-  const handleMarqueeClickCapture = (event) => {
-    if (!suppressMarqueeClickRef.current) return;
-
-    event.preventDefault();
-    event.stopPropagation();
-    suppressMarqueeClickRef.current = false;
-  };
 
   const scrollAgencies = (distance) => {
     agenciesCarouselRef.current?.scrollBy({
       left: distance,
       behavior: "smooth",
     });
-  };
-
-  const scrollBooks = (direction) => {
-    const slider = marqueeContainerRef.current;
-    const firstCard = slider?.querySelector(".marquee-card-wrapper");
-    if (!slider || !firstCard) return;
-
-    const cardStyle = window.getComputedStyle(firstCard);
-    const step =
-      firstCard.getBoundingClientRect().width +
-      parseFloat(cardStyle.marginLeft) +
-      parseFloat(cardStyle.marginRight);
-    const maxScroll = slider.scrollWidth - slider.clientWidth;
-    if (maxScroll <= 0) return;
-
-    const target = slider.scrollLeft + direction * step;
-    const nextPosition =
-      target < 0 ? maxScroll : target > maxScroll ? 0 : target;
-
-    slider.scrollTo({ left: nextPosition, behavior: "smooth" });
   };
 
   // تم زيادة المدة إلى 7000 ملي ثانية (7 ثوانٍ) لتبطئة انتقال السلايدر
@@ -152,6 +80,53 @@ export const Home = () => {
     }, 7000);
     return () => clearInterval(timer);
   }, [sliderImages.length]);
+
+  useEffect(() => {
+    const slider = marqueeContainerRef.current;
+    const track = slider?.querySelector(".marquee-track");
+    const sets = track?.querySelectorAll(".marquee-set");
+    if (!slider || !track || !sets || sets.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let loopDistance = 0;
+    const measureLoopDistance = () => {
+      loopDistance =
+        sets[1].getBoundingClientRect().left -
+        sets[0].getBoundingClientRect().left;
+    };
+
+    measureLoopDistance();
+    window.addEventListener("resize", measureLoopDistance);
+
+    let animationFrame;
+    let previousTimestamp = 0;
+    const animateMarquee = (timestamp) => {
+      const elapsed =
+        previousTimestamp === 0
+          ? 0
+          : Math.min(timestamp - previousTimestamp, 50);
+      previousTimestamp = timestamp;
+
+      if (
+        !marqueePausedRef.current &&
+        !document.hidden &&
+        loopDistance > slider.clientWidth
+      ) {
+        slider.scrollLeft += (elapsed * 32) / 1000;
+        if (slider.scrollLeft >= loopDistance) {
+          slider.scrollLeft -= loopDistance;
+        }
+      }
+
+      animationFrame = window.requestAnimationFrame(animateMarquee);
+    };
+
+    animationFrame = window.requestAnimationFrame(animateMarquee);
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener("resize", measureLoopDistance);
+    };
+  }, [marqueeBooks.length]);
 
   return (
     <div className="home-page font-arabic">
@@ -211,46 +186,50 @@ export const Home = () => {
               ref={marqueeContainerRef}
               className="marquee-container"
               role="region"
-              aria-label="اسحب لاستعراض إصدارات الكتب"
-              tabIndex={0}
-              onPointerDown={handleMarqueePointerDown}
-              onPointerMove={handleMarqueePointerMove}
-              onPointerUp={finishMarqueePointer}
-              onPointerCancel={finishMarqueePointer}
-              onClickCapture={handleMarqueeClickCapture}
+              aria-label="إصدارات الكتب"
+              onMouseEnter={() => {
+                marqueePausedRef.current = true;
+              }}
+              onMouseLeave={() => {
+                if (!marqueeContainerRef.current?.contains(document.activeElement)) {
+                  marqueePausedRef.current = false;
+                }
+              }}
+              onFocusCapture={() => {
+                marqueePausedRef.current = true;
+              }}
+              onBlurCapture={(event) => {
+                if (
+                  !event.currentTarget.contains(event.relatedTarget) &&
+                  !event.currentTarget.matches(":hover")
+                ) {
+                  marqueePausedRef.current = false;
+                }
+              }}
             >
               <div className="marquee-track">
-                {marqueeBooks.map((book, idx) => (
-                  <div key={`${book.id || idx}-${idx}`} className="marquee-card-wrapper">
-                    <BookCard
-                      book={book}
-                      onQuickView={(b) => setQuickViewBook(b)}
-                    />
+                {[false, true].map((isClone, setIndex) => (
+                  <div
+                    key={setIndex}
+                    className="marquee-set"
+                    aria-hidden={isClone}
+                    inert={isClone}
+                  >
+                    {marqueeBooks.map((book, idx) => (
+                      <div
+                        key={`${book.id || idx}-${setIndex}`}
+                        className="marquee-card-wrapper"
+                      >
+                        <BookCard
+                          book={book}
+                          onQuickView={(b) => setQuickViewBook(b)}
+                          showDetailsLink={false}
+                        />
+                      </div>
+                    ))}
                   </div>
                 ))}
               </div>
-            </div>
-            <div
-              className="marquee-slider-controls"
-              role="group"
-              aria-label="التنقل بين الكتب"
-            >
-              <button
-                type="button"
-                className="marquee-slider-arrow"
-                onClick={() => scrollBooks(1)}
-                aria-label="الكتب السابقة"
-              >
-                <ChevronRight size={24} />
-              </button>
-              <button
-                type="button"
-                className="marquee-slider-arrow"
-                onClick={() => scrollBooks(-1)}
-                aria-label="الكتب التالية"
-              >
-                <ChevronLeft size={24} />
-              </button>
             </div>
           </div>
         </section>
@@ -317,7 +296,7 @@ export const Home = () => {
         <div className="container">
           <div className="section-header">
             <span className="section-subtitle font-arabic">شركاء النجاح</span>
-            <h2 className="section-title font-arabic">توكيلاتنا الحصرية حول العالم</h2>
+            <h2 className="section-title font-arabic">توكيلاتنا الحصرية في جمهورية مصر العربية</h2>
             <div className="ornament-divider">
               <span className="ornament-symbol">✦ ۞ ✦</span>
             </div>

@@ -76,3 +76,29 @@
   justify-content: center;
   flex-wrap: wrap;
 }
+
+@media (max-width: 600px) {
+  .not-found-page {
+    padding: 2rem 0;
+  }
+
+  .not-found-card {
+    padding: 2rem 1rem;
+  }
+
+  .not-found-title {
+    font-size: 1.6rem;
+    overflow-wrap: anywhere;
+  }
+
+  .not-found-search-form {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .not-found-search-input,
+  .not-found-search-form .btn-gold {
+    width: 100%;
+    min-width: 0;
+  }
+}

@@ -383,6 +383,27 @@
 }
 
 @media (max-width: 600px) {
+  .about-hero-title {
+    font-size: 2rem;
+  }
+
+  .history-img {
+    height: 260px;
+  }
+
+  .message-card {
+    padding: 1.25rem;
+  }
+
+  .message-title {
+    font-size: 1.8rem;
+  }
+
+  .message-quote {
+    font-size: 1.1rem;
+    padding: 1rem;
+  }
+
   .branch-contacts-grid {
     grid-template-columns: 1fr;
   }

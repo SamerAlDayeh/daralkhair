@@ -281,3 +281,20 @@ button, input, select, textarea {
   margin: 0 auto;
   padding: 0 1.5rem;
 }
+
+@media (max-width: 600px) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.7rem, 7vw, 2rem);
+  }
+
+  .btn-gold,
+  .btn-outline-gold {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
