@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { GoldBorderFrame } from "../../components/GoldBorderFrame/GoldBorderFrame";
+import { SALES_WHATSAPP_NUMBER } from "../../utils/contact";
 import {
   Trash2,
   Plus,
@@ -13,8 +14,6 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import "./Cart.css";
-
-const WHATSAPP_NUMBER = "201068551788";
 
 export const Cart = () => {
   const { cart, removeFromCart, updateQuantity, clearCart, totalPrice } =
@@ -89,7 +88,7 @@ export const Cart = () => {
     }
 
     const encodedMsg = generateWhatsAppMessage();
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+    const whatsappUrl = `https://wa.me/${SALES_WHATSAPP_NUMBER}?text=${encodedMsg}`;
 
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     setOrderSent(true);

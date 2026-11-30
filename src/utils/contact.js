@@ -1,0 +1,2 @@
+export const SALES_WHATSAPP_NUMBER = "201068551788";
+export const SALES_WHATSAPP_URL = `https://wa.me/${SALES_WHATSAPP_NUMBER}`;

@@ -1,16 +1,16 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import {
   Facebook,
   Instagram,
   Mail,
   MapPin,
   MessageCircle,
+  Phone,
   Send,
   Twitter,
 } from "lucide-react";
-import BOOKS_DATA from "../../data/Books.json";
 import { SOCIAL_LINKS } from "../../data/socialLinks";
+import { SALES_WHATSAPP_URL } from "../../utils/contact";
 import "./Footer.css";
 
 const SOCIAL_ICONS = {
@@ -20,10 +20,6 @@ const SOCIAL_ICONS = {
   telegram: Send,
   whatsapp: MessageCircle,
 };
-
-const BOOK_CATEGORIES = [
-  ...new Set(BOOKS_DATA.map((book) => book.category).filter(Boolean)),
-];
 
 export const Footer = () => {
   return (
@@ -50,54 +46,87 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Col 2: Quick Links */}
-          <div className="footer-col">
-            <h4 className="footer-heading font-arabic">روابط سريعة</h4>
-            <ul className="footer-links-list font-arabic">
-              <li>
-                <Link to="/">الرئيسية</Link>
-              </li>
-              <li>
-                <Link to="/books">المكتبة الشاملة</Link>
-              </li>
-              <li>
-                <Link to="/offers">العروض والمجموعات</Link>
-              </li>
-              <li>
-                <Link to="/about">عن دار الخير</Link>
-              </li>
-              <li>
-                <Link to="/cart">سلة الشراء</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 3: Categories */}
-          <div className="footer-col">
-            <h4 className="footer-heading font-arabic">أقسام المطبوعات</h4>
-            <ul className="footer-links-list font-arabic">
-              {BOOK_CATEGORIES.map((category) => (
-                <li key={category}>
-                  <Link to={`/books?category=${encodeURIComponent(category)}`}>
-                    {category}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 4: Contact */}
-          <div className="footer-col contact-col">
-            <h4 className="footer-heading font-arabic">الفروع والتواصل</h4>
-            <ul className="contact-info-list font-arabic">
-              <li>
+          <div className="footer-col branch-addresses-col">
+            <h4 className="footer-heading font-arabic">عناوين فروع الدار</h4>
+            <ul className="footer-branch-list font-arabic">
+              <li className="footer-branch-card">
                 <MapPin size={18} className="contact-icon" />
-                <span>
-                  فروع الدار: القاهرة، بيروت، دمشق
-                </span>
+                <div>
+                  <strong>فرع القاهرة</strong>
+                  <span>خلف الجامع الأزهر، 5 شارع الدرديري، القاهرة.</span>
+                </div>
               </li>
-              <li>
-                <Mail size={18} className="contact-icon" />
+              <li className="footer-branch-card">
+                <MapPin size={18} className="contact-icon" />
+                <div>
+                  <strong>فرع بيروت</strong>
+                  <span>فردان، لبنان.</span>
+                </div>
+              </li>
+              <li className="footer-branch-card">
+                <MapPin size={18} className="contact-icon" />
+                <div>
+                  <strong>فرع دمشق</strong>
+                  <span>الحلبوني، سوريا.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div className="footer-col contact-col">
+            <h4 className="footer-heading font-arabic">
+              أرقام التواصل والبريد الإلكتروني
+            </h4>
+            <ul className="footer-contact-list font-arabic">
+              <li className="footer-contact-group">
+                <strong>القاهرة</strong>
+                <div className="footer-contact-methods">
+                  <a href="tel:0225122742">
+                    <Phone size={15} aria-hidden="true" />
+                    <bdi dir="ltr">0225122742</bdi>
+                  </a>
+                  <a
+                    href={SALES_WHATSAPP_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle size={15} aria-hidden="true" />
+                    <bdi dir="ltr">01068551788</bdi>
+                  </a>
+                </div>
+              </li>
+              <li className="footer-contact-group">
+                <strong>بيروت</strong>
+                <div className="footer-contact-methods">
+                  <a href="tel:+9611865697">
+                    <Phone size={15} aria-hidden="true" />
+                    <bdi dir="ltr">009611865697</bdi>
+                  </a>
+                  <a
+                    href="https://wa.me/96181129752"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MessageCircle size={15} aria-hidden="true" />
+                    <bdi dir="ltr">0096181129752</bdi>
+                  </a>
+                </div>
+              </li>
+              <li className="footer-contact-group">
+                <strong>دمشق</strong>
+                <div className="footer-contact-methods">
+                  <a href="tel:2238135">
+                    <Phone size={15} aria-hidden="true" />
+                    <bdi dir="ltr">2238135</bdi>
+                  </a>
+                  <a href="tel:0955484912">
+                    <Phone size={15} aria-hidden="true" />
+                    <bdi dir="ltr">0955484912</bdi>
+                  </a>
+                </div>
+              </li>
+              <li className="footer-email-contact">
+                <Mail size={16} className="contact-icon" aria-hidden="true" />
                 <a href="mailto:darulhayrnashron@gmail.com">
                   darulhayrnashron@gmail.com
                 </a>
