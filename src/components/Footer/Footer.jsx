@@ -54,6 +54,15 @@ export const Footer = () => {
                 <div>
                   <strong>فرع القاهرة</strong>
                   <span>خلف الجامع الأزهر، 5 شارع الدرديري، القاهرة.</span>
+                  <a
+                    className="footer-branch-map-link"
+                    href="https://maps.app.goo.gl/Xw8nVWPjio7nUmyWA"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MapPin size={15} aria-hidden="true" />
+                    <span>عرض الموقع على الخريطة</span>
+                  </a>
                 </div>
               </li>
               <li className="footer-branch-card">
@@ -61,6 +70,15 @@ export const Footer = () => {
                 <div>
                   <strong>فرع بيروت</strong>
                   <span>فردان، لبنان.</span>
+                  <a
+                    className="footer-branch-map-link"
+                    href="https://maps.app.goo.gl/HLtmJKd4isPCMSZR9"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MapPin size={15} aria-hidden="true" />
+                    <span>عرض الموقع على الخريطة</span>
+                  </a>
                 </div>
               </li>
               <li className="footer-branch-card">
@@ -68,6 +86,15 @@ export const Footer = () => {
                 <div>
                   <strong>فرع دمشق</strong>
                   <span>الحلبوني، سوريا.</span>
+                  <a
+                    className="footer-branch-map-link"
+                    href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%AD%D9%84%D8%A8%D9%88%D9%86%D9%8A%2C%20%D8%AF%D9%85%D8%B4%D9%82%2C%20%D8%B3%D9%88%D8%B1%D9%8A%D8%A7"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <MapPin size={15} aria-hidden="true" />
+                    <span>عرض الموقع على الخريطة</span>
+                  </a>
                 </div>
               </li>
             </ul>

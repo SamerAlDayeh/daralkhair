@@ -26,7 +26,9 @@ export const Books = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get("category") || "جميع التصنيفات";
 
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(
+    searchParams.get("search") || "",
+  );
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [priceRange, setPriceRange] = useState(300);
   const [sortBy, setSortBy] = useState("featured");
@@ -46,9 +48,8 @@ export const Books = () => {
   // تحديث التصنيف إذا تغير الرابط
   useEffect(() => {
     const cat = searchParams.get("category");
-    if (cat) {
-      setSelectedCategory(cat);
-    }
+    setSelectedCategory(cat || "جميع التصنيفات");
+    setSearchQuery(searchParams.get("search") || "");
   }, [searchParams]);
 
   // حساب أعلى سعر في الكتالوج ديناميكياً
@@ -69,14 +70,23 @@ export const Books = () => {
   const filteredBooks = useMemo(() => {
     return booksData
       .filter((book) => {
-        const query = searchQuery.toLowerCase();
+        const query = searchQuery.trim().toLocaleLowerCase();
         // البحث في العنوان، المؤلف، دار النشر، والرقم المعياري
         const matchesSearch =
-          (book.title && book.title.toLowerCase().includes(query)) ||
-          (book.author && book.author.toLowerCase().includes(query)) ||
-          (book.publisher && book.publisher.toLowerCase().includes(query)) ||
-          (book.ISBN && book.ISBN.toString().toLowerCase().includes(query)) ||
-          (book.category && book.category.toLowerCase().includes(query));
+          !query ||
+          [
+            book.title,
+            book.author,
+            book.investigator,
+            book.publisher,
+            book.ISBN,
+            book.category,
+            book.year,
+          ]
+            .filter(Boolean)
+            .some((value) =>
+              String(value).toLocaleLowerCase().includes(query),
+            );
 
         // فلتر التصنيف
         const matchesCategory =
@@ -120,6 +130,19 @@ export const Books = () => {
     setPriceRange(maxPriceInCatalog);
     setSortBy("featured");
     setSearchParams({});
+  };
+
+  const updateCategory = (category) => {
+    setSelectedCategory(category);
+    const params = new URLSearchParams(searchParams);
+
+    if (category === "جميع التصنيفات") params.delete("category");
+    else params.set("category", category);
+
+    if (searchQuery.trim()) params.set("search", searchQuery.trim());
+    else params.delete("search");
+
+    setSearchParams(params);
   };
 
   return (
@@ -186,11 +209,7 @@ export const Books = () => {
                       className={`cat-pill ${
                         selectedCategory === cat ? "active" : ""
                       }`}
-                      onClick={() => {
-                        setSelectedCategory(cat);
-                        if (cat === "جميع التصنيفات") setSearchParams({});
-                        else setSearchParams({ category: cat });
-                      }}
+                      onClick={() => updateCategory(cat)}
                     >
                       <span>{cat}</span>
                     </button>

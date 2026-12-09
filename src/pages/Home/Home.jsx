@@ -28,21 +28,19 @@ const formatPrice = (price) => {
   return isNaN(num) ? "0.00" : num.toFixed(2);
 };
 
-const AGENCIES_DATA = [
-  { id: 1, name: "مكتبة الرشد", location: "الرياض، السعودية" },
-  { id: 2, name: "دار ابن حزم", location: "بيروت، لبنان" },
-  { id: 3, name: "مكتبة الإمام المازري", location: "تونس، تونس" },
-  { id: 4, name: "مؤسسة الرسالة", location: "سوريا" },
-  { id: 5, name: "دار الفكر", location: "الأردن" },
-  { id: 6, name: "دار القلم", location: "دمشق، سوريا" },
-  { id: 7, name: "دار السراج", location: "إسطنبول، تركيا" },
-  { id: 8, name: "المكتبة العربية", location: "إسطنبول، تركيا" },
-  { id: 9, name: "دار النور المبين", location: "الأردن" },
-  { id: 10, name: "مكتبة إسماعيل", location: "بريطانيا" },
-  { id: 11, name: "دار الدقاق", location: "دمشق، سوريا" },
-  { id: 12, name: "الدار الشامية", location: "دمشق، سوريا" },
-  { id: 13, name: "المكتبة الهاشمية", location: "إسطنبول، تركيا" },
-  { id: 14, name: "دار الغانم", location: "الأردن" },
+const PUBLISHER_IMAGES = [
+  "/PublishersImgs/Picture1.jpg",
+  "/PublishersImgs/Picture2.jpg",
+  "/PublishersImgs/Picture3.jpg",
+  "/PublishersImgs/Picture4.jpg",
+  "/PublishersImgs/Picture5.png",
+  "/PublishersImgs/Picture6.png",
+  "/PublishersImgs/Picture7.png",
+  "/PublishersImgs/Picture8.png",
+  "/PublishersImgs/Picture9.png",
+  "/PublishersImgs/Picture10.jpg",
+  "/PublishersImgs/Picture11.jpg",
+  "/PublishersImgs/Picture12.jpg",
 ];
 
 const EXHIBITIONS_DATA = [
@@ -296,7 +294,8 @@ export const Home = () => {
         <div className="container">
           <div className="section-header">
             <span className="section-subtitle font-arabic">شركاء النجاح</span>
-            <h2 className="section-title font-arabic">توكيلاتنا الحصرية في جمهورية مصر العربية</h2>
+            <h2 className="section-title font-arabic">توكيلاتنا الحصرية في جمهورية مصر العربية
+</h2>
             <div className="ornament-divider">
               <span className="ornament-symbol">✦ ۞ ✦</span>
             </div>
@@ -304,10 +303,13 @@ export const Home = () => {
 
           <div className="agencies-carousel">
             <div className="agencies-grid" ref={agenciesCarouselRef}>
-              {AGENCIES_DATA.map((agency) => (
-                <div key={agency.id} className="agency-card">
-                  <h3 className="agency-name">{agency.name}</h3>
-                  <span className="agency-location">{agency.location}</span>
+              {PUBLISHER_IMAGES.map((image, index) => (
+                <div key={image} className="agency-card">
+                  <img
+                    src={image}
+                    alt={`شعار دار نشر رقم ${index + 1}`}
+                    className="agency-logo"
+                  />
                 </div>
               ))}
             </div>
